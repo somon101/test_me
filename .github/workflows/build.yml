@@ -58,6 +58,14 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: flutter pub get
+      - name: Ключ подписи (создаётся один раз и хранится в кеше, в репозиторий не кладётся)
+        uses: actions/cache@v4
+        with:
+          path: android/app/year-review.keystore
+          key: year-review-keystore-v1
+      - name: Создать ключ, если его ещё нет
+        run: |
+          [ -f android/app/year-review.keystore ] || keytool -genkeypair -keystore android/app/year-review.keystore -storepass android -keypass android -alias yearreview -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Year Review"
       - run: flutter build apk --release --build-number=${{ github.run_number }}
       - name: Выложить APK
         env:
