@@ -1,0 +1,1 @@
+{"studio": 1, "name": "Итоги года", "platform": "flutter", "uses": ["button", "field", "toggle", "progress-bar", "list", "chip", "toast", "bottom-nav", "pick-group", "answer-field", "year-wheel", "year-card", "pin-pad"]}
